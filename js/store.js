@@ -10,6 +10,7 @@ const CVStore = (() => {
 
   const blank = () => ({
     version: APP_VERSION,
+    updatedAt: '',
     isSample: false,
     identity: { firstName: '', lastName: '', headline: '', photo: '' },
     contact: { email: '', phone: '', city: '', country: '', address: '', website: '', linkedin: '' },
@@ -54,11 +55,28 @@ const CVStore = (() => {
       raw = null;
     }
     state = raw ? normalise(raw) : clone(SAMPLE_CV);
+    /* shared profile (js/bridge.js): the newer copy wins, and a copy with no
+       bridge yet publishes itself so Relance can read it. */
+    try {
+      if (window.Bridge) {
+        const shared = Bridge.readProfile();
+        const sharedAt = Bridge.profileUpdatedAt();
+        if (shared && (!raw || sharedAt > (state.updatedAt || ''))) {
+          state = normalise(shared);
+        } else {
+          Bridge.writeProfile(state, 'cvatelier');
+        }
+      }
+    } catch (e) { /* the bridge is optional: never break the CV page */ }
     return state;
   }
 
   function save(cv) {
     state = normalise(cv || state);
+    state.updatedAt = new Date().toISOString();
+    try {
+      if (window.Bridge) Bridge.writeProfile(state, 'cvatelier');
+    } catch (e) { /* ignore */ }
     try {
       localStorage.setItem(CV_STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
@@ -166,6 +184,16 @@ const CVStore = (() => {
   }
 
   // keep tabs in sync
+  if (window.Bridge) {
+    try {
+      Bridge.onChange((key) => {
+        if (key !== Bridge.PROFILE_KEY) return;
+        state = null;
+        emit({ type: 'external', cv: load() });
+      });
+    } catch (e) { /* ignore */ }
+  }
+
   window.addEventListener('storage', (e) => {
     if (e.key === CV_STORAGE_KEY) {
       state = null;
