@@ -132,7 +132,8 @@ a:hover { color: var(--accent); }
 .sidebar-card .value { font-family: var(--font-display); font-size: 1.5rem; color: #fdf9f2; line-height: 1.1; }
 .sidebar-card .bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 8px; }
 .sidebar-card .bar > span { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .4s ease; }
-.sidebar-links { display: flex; gap: 14px; margin-top: 16px; font-size: .76rem; }
+.sidebar-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; font-size: .76rem; }
+.sidebar-links a { white-space: nowrap; }
 .sidebar-links a { color: #9d948a; }
 .sidebar-links a:hover { color: #fff; }
 
