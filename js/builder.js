@@ -326,6 +326,12 @@ const Builder = (() => {
   }
 
   const persist = UI.debounce(() => {
+    /* any edit means this is no longer the untouched example */
+    if (cv.isSample) {
+      cv.isSample = false;
+      const banner = document.getElementById('sampleBanner');
+      if (banner) banner.classList.add('d-none');
+    }
     cv = CVStore.save(cv);
     UI.sidebarProgress();
     saveStateEl.dataset.state = 'saved';
