@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos — CV Atelier</title>
+<meta name="description" content="Ce qu'est CV Atelier, comment il fonctionne, ce qu'il ne fait pas.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/cv-templates.css">
+</head>
+<body data-page="about">
+<div class="app-shell">
+  <main class="app-main">
+    <div class="page page-narrow">
+
+      <div class="page-head">
+        <span class="eyebrow">À propos</span>
+        <h1>Un atelier, pas un formulaire de plus</h1>
+        <p class="lede">CV Atelier est un site statique : des pages HTML, une feuille de style et du JavaScript. Il n'y a pas de serveur derrière, pas de base de données, pas de compte.</p>
+      </div>
+
+      <div class="card card-pad mb-4">
+        <h2 style="font-size:1.35rem">Ce qu'il fait</h2>
+        <p class="mb-3">Vous remplissez un formulaire, le site compose un CV au format A4 dans le modèle que vous choisissez. Le même contenu ressort dans sept mises en page différentes, puis en PDF via l'impression du navigateur. Une lettre de motivation se génère à partir des mêmes données.</p>
+        <div class="row g-3">
+          <div class="col-sm-4">
+            <div class="tag mb-2">Écrire</div>
+            <p class="small mb-0">Formulaire par sections, entrées ajoutées et réordonnées, enregistrement automatique.</p>
+          </div>
+          <div class="col-sm-4">
+            <div class="tag mb-2">Mettre en page</div>
+            <p class="small mb-0">Sept modèles, quatre couleurs de base, trois densités, trois choix typographiques.</p>
+          </div>
+          <div class="col-sm-4">
+            <div class="tag mb-2">Envoyer</div>
+            <p class="small mb-0">PDF A4 sans marge parasite, lettre FR ou EN, copie de sauvegarde en JSON.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad mb-4">
+        <h2 style="font-size:1.35rem">Où sont vos données</h2>
+        <p>Dans le stockage local de votre navigateur, sous la clé <span class="mono">cvatelier.cv.v1</span>. Rien n'est transmis : il n'y a aucun service à qui transmettre. Conséquence directe : vider les données du navigateur efface le CV. La copie <em>.json</em> téléchargée depuis l'éditeur est votre filet de sécurité, et elle sert aussi à passer d'un appareil à l'autre.</p>
+        <p class="mb-0 small muted">La photo que vous ajoutez est réduite à 520 pixels de côté et enregistrée avec le reste. Elle ne sort pas non plus de l'appareil.</p>
+      </div>
+
+      <div class="card card-pad mb-4">
+        <h2 style="font-size:1.35rem">Ce qu'il ne fait pas</h2>
+        <ul class="small mb-0" style="padding-left:18px">
+          <li>Il n'envoie pas de candidature, ne postule pas à votre place.</li>
+          <li>Il ne vérifie pas l'orthographe : le navigateur peut le faire, pas le site.</li>
+          <li>Il ne produit pas de PDF côté serveur : le PDF vient de la fonction d'impression du navigateur, ce qui garantit que la page imprimée est exactement celle que vous voyez.</li>
+          <li>Il ne gère pas plusieurs CV en parallèle. Dupliquez le fichier JSON si vous voulez garder deux versions.</li>
+        </ul>
+      </div>
+
+      <div class="card card-pad mb-4">
+        <h2 style="font-size:1.35rem">Sous le capot</h2>
+        <div class="row g-3 small">
+          <div class="col-sm-6">
+            <div class="eyebrow mb-1">Pages</div>
+            <p class="mb-0">Neuf pages HTML, une navigation latérale commune, un tiroir plein écran sur mobile.</p>
+          </div>
+          <div class="col-sm-6">
+            <div class="eyebrow mb-1">Moteur de modèles</div>
+            <p class="mb-0">Un modèle de données unique, sept fonctions de rendu, une feuille de style par mise en page.</p>
+          </div>
+          <div class="col-sm-6">
+            <div class="eyebrow mb-1">Impression</div>
+            <p class="mb-0">Feuille A4 en millimètres, <span class="mono">@page</span> sans marge, page dédiée à l'impression pour ne rien laisser dépasser.</p>
+          </div>
+          <div class="col-sm-6">
+            <div class="eyebrow mb-1">Dépendances</div>
+            <p class="mb-0">Bootstrap 5 pour la grille et les composants, les polices Fraunces, Inter et Source Serif 4.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad mb-4" style="background:var(--ink);border-color:var(--ink)">
+        <h2 style="font-size:1.25rem;color:#fdf9f2">Une remarque, une idée ?</h2>
+        <p class="small mb-0" style="color:#c9c0b4">Le code est ouvert : ouvrez une issue sur le dépôt GitHub du projet, ou modifiez-le pour votre propre usage. Licence MIT.</p>
+      </div>
+
+      <footer class="footer-site">
+        <div class="d-flex flex-wrap justify-content-between gap-3">
+          <span>CV Atelier — projet de démonstration, sans collecte de données.</span>
+          <span><a href="index.html">Accueil</a> · <a href="guide.html">Guide</a></span>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/render.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>
