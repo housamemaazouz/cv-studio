@@ -83,6 +83,7 @@ const Shell = (() => {
       '</div>' +
       '<div class="sidebar-links">' +
       '<a href="about.html">À propos</a><a href="guide.html">Aide</a>' +
+      '<a href="https://housamemaazouz.github.io/jobtrack/app.html" target="_blank" rel="noopener">Relance — mes candidatures</a>' +
       '</div>' +
       '</div>' +
       '</div>';
