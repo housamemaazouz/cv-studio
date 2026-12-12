@@ -493,8 +493,8 @@ body { overflow-x: hidden; }
 .hero-visual .hv-main .sheet-frame { box-shadow: 0 2px 4px rgba(22,19,15,.06), 0 40px 80px -40px rgba(22,19,15,.6); }
 .hero-visual:hover .hv-main { transform: rotate(-1.2deg) translateY(-3px); }
 .hero-visual .hv-back {
-  position: absolute; right: 0; bottom: 0; width: 46%; z-index: 1;
-  transform: rotate(2.8deg); opacity: .97;
+  position: absolute; right: 16px; bottom: 6px; width: 44%; z-index: 1;
+  transform: rotate(2.4deg); opacity: .97;
 }
 .hero-visual .hv-pill {
   position: absolute; left: 0; bottom: 34px; z-index: 3;
