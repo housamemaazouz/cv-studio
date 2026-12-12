@@ -72,3 +72,7 @@ Tout est stocké sous les clés `cvatelier.cv.v1` et `cvatelier.letter.v1`. L'é
 ## Licence
 
 MIT.
+
+## Relance / CV Atelier
+
+Ces deux sites partagent un profil et un historique de documents via `localStorage`, décrit dans [BRIDGE.md](BRIDGE.md) et `bridge.js`.
