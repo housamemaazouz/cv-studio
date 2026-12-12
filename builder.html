@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éditeur — CV Atelier</title>
+<meta name="description" content="Remplissez vos informations, l'aperçu de votre CV se met à jour en direct. Enregistrement automatique dans votre navigateur.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/cv-templates.css">
+</head>
+<body data-page="builder">
+<div class="app-shell">
+  <main class="app-main">
+    <div class="page">
+
+      <div class="page-head d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+          <span class="eyebrow">Éditeur</span>
+          <h1>Remplissez, le CV se construit</h1>
+          <p class="lede">Chaque champ est enregistré dans ce navigateur au moment où vous tapez. L'aperçu à droite suit vos modifications, et vous pouvez changer de modèle à tout moment sans rien perdre.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="save-state" id="saveState" data-state="saved"><span class="dot"></span><span id="saveText">Enregistré</span></span>
+          <a href="preview.html" class="btn btn-ink btn-sm">Aperçu complet</a>
+        </div>
+      </div>
+
+      <div id="sampleBanner" class="card card-pad mb-3 d-none" style="border-color:#e8cdbd;background:#fdf6f1">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div style="flex:1 1 320px">
+            <div class="fw-semibold mb-1">Vous voyez un profil d'exemple</div>
+            <p class="mb-0 small">Le CV de « Yassine El Amrani » est là pour que la page ne soit pas vide au départ. Remplacez ses informations par les vôtres, ou repartez d'une page blanche.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-ghost btn-sm" type="button" data-action="keep-sample">Garder l'exemple</button>
+            <button class="btn btn-accent btn-sm" type="button" data-action="clear-cv">Partir de zéro</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-lg-none mb-3">
+        <div class="chip-row" id="mobileViewSwitch">
+          <button class="chip is-active" type="button" data-view="form">Formulaire</button>
+          <button class="chip" type="button" data-view="preview">Aperçu du CV</button>
+        </div>
+      </div>
+
+      <div class="editor-grid" id="editorGrid" data-view="form">
+
+        <div class="editor-pane">
+          <div id="formSections"></div>
+
+          <div class="section-card mt-3" data-open="true">
+            <div class="section-head" data-action="toggle-section">
+              <span class="s-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/></svg></span>
+              <span>
+                <span class="s-title d-block">Apparence</span>
+                <span class="s-count">Modèle, couleur, typographie, densité</span>
+              </span>
+              <span class="s-caret">▾</span>
+            </div>
+            <div class="section-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="setTemplate">Modèle</label>
+                  <select class="form-select" id="setTemplate" data-setting="template"></select>
+                  <div class="hint"><a href="templates.html" class="link-underline">Voir les modèles en grand</a></div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="setFonts">Typographie</label>
+                  <select class="form-select" id="setFonts" data-setting="fonts"></select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="setDensity">Densité</label>
+                  <select class="form-select" id="setDensity" data-setting="density"></select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Couleur d'accent</label>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <div class="swatch-row" id="swatches"></div>
+                    <input type="color" class="form-control form-control-color" id="setAccent" data-setting="accent" title="Couleur personnalisée" style="width:38px;padding:3px">
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="d-flex flex-wrap gap-4 mt-1">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="setPhoto" data-setting="showPhoto">
+                      <label class="form-check-label small" for="setPhoto">Afficher la photo</label>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="setLevels" data-setting="showLevels">
+                      <label class="form-check-label small" for="setLevels">Niveaux de compétences</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card mt-3" data-open="false">
+            <div class="section-head" data-action="toggle-section">
+              <span class="s-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h7V3M8 21v-7h8v7"/></svg></span>
+              <span>
+                <span class="s-title d-block">Sauvegarde et fichiers</span>
+                <span class="s-count">Copie de sécurité, import, remise à zéro</span>
+              </span>
+              <span class="s-caret">▾</span>
+            </div>
+            <div class="section-body">
+              <p class="small muted">Votre CV reste dans ce navigateur. Une copie de sécurité au format JSON vous permet de le retrouver sur un autre appareil, ou de le confier plus tard à quelqu'un d'autre.</p>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <button class="btn btn-ghost btn-sm" type="button" data-action="export-json">Télécharger une copie (.json)</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-action="import-json">Importer une copie</button>
+                <input type="file" id="importFile" accept="application/json" class="d-none">
+              </div>
+              <div class="danger-zone">
+                <div class="fw-semibold small mb-1">Remise à zéro</div>
+                <p class="small mb-2">Efface tout le contenu enregistré dans ce navigateur. Cette action est immédiate et ne peut pas être annulée.</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-ghost btn-sm" type="button" data-action="load-sample">Recharger l'exemple</button>
+                  <button class="btn btn-sm" type="button" style="background:#7d2f22;color:#fff" data-action="clear-cv">Tout effacer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-pane" id="previewAnchor">
+          <div class="preview-toolbar">
+            <span class="tag" id="liveTemplateTag">Modèle Atelier</span>
+            <span class="tag" id="liveCountTag">A4</span>
+            <span class="spacer"></span>
+            <a href="export.html" class="btn btn-quiet btn-sm">Exporter</a>
+            <a href="preview.html" class="btn btn-ghost btn-sm">Plein écran</a>
+          </div>
+          <div class="preview-shell">
+            <div class="sheet-frame" id="liveFrame">
+              <div class="sheet-scale" id="liveSheet"></div>
+            </div>
+          </div>
+          <p class="tiny muted mt-2 mb-0">Aperçu fidèle au format A4 (210 × 297 mm). La pagination finale se voit à l'impression.</p>
+        </div>
+
+      </div>
+
+      <footer class="footer-site">
+        <div class="d-flex flex-wrap justify-content-between gap-3">
+          <span>CV Atelier — vos données restent dans votre navigateur.</span>
+          <span><a href="guide.html">Guide de rédaction</a> · <a href="templates.html">Modèles</a> · <a href="about.html">À propos</a></span>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<div id="print-root"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/render.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/builder.js"></script>
+</body>
+</html>
