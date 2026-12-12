@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèles de CV — CV Atelier</title>
+<meta name="description" content="Sept modèles de CV, du classique au créatif. Choisissez une mise en page, votre contenu s'y installe immédiatement.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/cv-templates.css">
+</head>
+<body data-page="templates">
+<div class="app-shell">
+  <main class="app-main">
+    <div class="page">
+
+      <div class="page-head">
+        <span class="eyebrow">Modèles</span>
+        <h1>Sept mises en page, un seul contenu</h1>
+        <p class="lede">Vos informations sont écrites une fois. Chaque modèle les relit à sa manière : colonne sombre, en-tête centré, frise, sections numérotées. Choisissez celui qui correspond au poste, changez-en quand vous voulez.</p>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="chip-row" id="tplFilters">
+          <button class="chip is-active" data-filter="all" type="button">Tous</button>
+          <button class="chip" data-filter="Sobre" type="button">Sobre</button>
+          <button class="chip" data-filter="Deux colonnes" type="button">Deux colonnes</button>
+          <button class="chip" data-filter="Couleur" type="button">Couleur</button>
+          <button class="chip" data-filter="Formel" type="button">Formel</button>
+          <button class="chip" data-filter="Une page" type="button">Une page</button>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="small muted" id="tplCount">7 modèles</span>
+          <a href="preview.html" class="btn btn-ink btn-sm">Aperçu du mien</a>
+        </div>
+      </div>
+
+      <div class="tpl-grid" id="tplGrid"></div>
+
+      <div class="card card-pad mt-4">
+        <div class="row g-4 align-items-start">
+          <div class="col-md-5">
+            <h3 style="font-size:1.2rem">Comment choisir</h3>
+            <p class="small mb-0">Un recruteur passe quelques secondes sur un CV. La mise en page doit rendre vos expériences évidentes, pas les cacher. Si vous candidatez par un site de recrutement, restez sur un modèle sobre : certains logiciels lisent mal les colonnes et les bandeaux.</p>
+          </div>
+          <div class="col-md-7">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="tag tag-accent mb-2">À privilégier</div>
+                <p class="small mb-0">Classique, Colonnes et Compact passent partout, y compris dans les filtres automatiques.</p>
+              </div>
+              <div class="col-sm-6">
+                <div class="tag mb-2">À éviter</div>
+                <p class="small mb-0">Créatif pour un grand groupe ou une banque. Gardez-le pour une agence, une marque, un studio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer-site">
+        <div class="d-flex flex-wrap justify-content-between gap-3">
+          <span>Changer de modèle ne modifie pas votre contenu.</span>
+          <span><a href="builder.html">Retour à l'éditeur</a> · <a href="guide.html">Guide</a></span>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+</div>
+<div id="print-root"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/render.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/templates-page.js"></script>
+</body>
+</html>
