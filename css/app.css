@@ -509,3 +509,11 @@ body { overflow-x: hidden; }
   .hero-visual .hv-back { display: none; }
   .hero-visual .hv-pill { display: none; }
 }
+
+/* ---------- template cards: stack the tagline under the name ---------- */
+
+.tpl-meta > .d-flex { flex-wrap: wrap; gap: 2px 8px; }
+.tpl-meta > .d-flex h3 { flex: 1 0 100%; }
+.tpl-meta > .d-flex .tiny { flex: 1 0 100%; }
+.tpl-actions { flex-wrap: wrap; }
+.tpl-actions .btn { flex: 0 1 auto; white-space: nowrap; }
