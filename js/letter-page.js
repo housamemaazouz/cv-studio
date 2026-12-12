@@ -20,6 +20,84 @@
 
   let edited = false;
 
+  /* ---------- handoff from Relance (see js/bridge.js) ----------
+     Relance opens this page as
+       cover-letter.html?app=<applicationId>&brief=<briefId>
+     (job, company, city, keywords, tone, lang are also passed in the URL as a
+     fallback for when the shared storage is empty). */
+  const RELANCE_BASE = location.pathname.indexOf('/cv-studio/') === 0
+    ? location.origin + '/jobtrack/'
+    : '../jobtrack/';
+  const params = new URLSearchParams(location.search);
+  const handoffAppId = params.get('app') || '';
+  const handoffBriefId = params.get('brief') || '';
+  let brief = null;
+  try {
+    if (window.Bridge) {
+      brief = (handoffBriefId && Bridge.getBrief(handoffBriefId)) ||
+              (handoffAppId && Bridge.briefFor(handoffAppId)) || null;
+    }
+  } catch (err) { brief = null; }
+  const fromRelance = !!(brief || handoffAppId);
+
+  if (fromRelance) {
+    const b = brief || {};
+    const q = (k) => params.get(k) || '';
+    const kws = (b.keywords && b.keywords.length ? b.keywords : q('keywords').split(','))
+      .map((k) => String(k).trim()).filter(Boolean).slice(0, 8);
+    state = Object.assign({}, DEFAULTS, {
+      job: b.role || q('job'),
+      company: b.company || q('company'),
+      city: b.city || q('city'),
+      recipient: b.contact || q('recipient'),
+      keywords: kws,
+      tone: b.tone || q('tone') || 'formal',
+      lang: b.lang || q('lang') || 'fr'
+    });
+  }
+
+  /** Tell Relance which CV template and letter were produced for this application. */
+  function recordPrepared(fromBoot) {
+    if (!fromRelance || !window.Bridge) return;
+    try {
+      const tpl = (TEMPLATES.filter((t) => t.id === cv.settings.template)[0] || {});
+      const built = state.job.trim() ? LetterGen.build(cv, state) : null;
+      Bridge.markPrepared({
+        id: (brief && brief.id) || handoffBriefId || undefined,
+        appId: (brief && brief.appId) || handoffAppId,
+        company: state.company,
+        role: state.job,
+        cvTemplate: tpl.name || cv.settings.template || '',
+        letterLang: state.lang,
+        letterTone: state.tone,
+        subject: built ? (built.fr || built).subject : '',
+        recount: !fromBoot
+      });
+    } catch (err) { /* the bridge is optional */ }
+  }
+
+  /** Banner: where this letter comes from, and the way back. */
+  function mountBanner() {
+    if (!fromRelance) return;
+    const head = document.querySelector('.page-head');
+    if (!head) return;
+    const back = RELANCE_BASE + 'app.html#/candidature/' + encodeURIComponent((brief && brief.appId) || handoffAppId);
+    const box = document.createElement('div');
+    box.className = 'card card-pad';
+    box.style.marginBottom = '20px';
+    box.innerHTML =
+      '<div class="d-flex flex-wrap align-items-center gap-3">' +
+        '<span class="tag tag-accent">Depuis Relance</span>' +
+        '<div class="grow">' +
+          '<div style="font-weight:600">' + e(state.company || 'Candidature') +
+            (state.job ? ' — ' + e(state.job) : '') + '</div>' +
+          '<div class="tiny muted">Les champs sont préremplis depuis cette candidature. En revenant dans Relance, la fiche enregistre le CV et la lettre, avec la date et le modèle.</div>' +
+        '</div>' +
+        '<a class="btn btn-ghost btn-sm" href="' + e(back) + '">Retour à la candidature</a>' +
+      '</div>';
+    head.insertAdjacentElement('afterend', box);
+  }
+
   const fields = {
     job: document.getElementById('lJob'),
     company: document.getElementById('lCompany'),
@@ -99,6 +177,7 @@
     edited = false;
     dirtyTag.classList.add('d-none');
     fit();
+    recordPrepared(false);
   }
 
   /* inputs */
@@ -183,6 +262,7 @@
   window.addEventListener('resize', UI.debounce(fit, 150));
 
   /* boot */
+  mountBanner();
   fillFields();
   const storedHtml = localStorage.getItem(LETTER_STORAGE_KEY + '.html');
   if (storedHtml && state.job) {
@@ -191,6 +271,7 @@
     dirtyTag.classList.remove('d-none');
     fit();
     tag.textContent = state.lang === 'en' ? 'Lettre en anglais' : 'Lettre en français';
+    recordPrepared(true);
   } else {
     generate();
   }
